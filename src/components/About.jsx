@@ -100,7 +100,7 @@ const About = () => {
                       Hafiz Ahmad Shirzad
                     </h3>
                     <p className="text-gray-400">
-                      Computer Science Student | Full Stack Developer
+                      Computer Science Student | Software Engineer
                     </p>
                   </div>
                 </div>

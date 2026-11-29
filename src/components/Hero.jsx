@@ -17,10 +17,10 @@ const Hero = () => {
   const [isDeleting, setIsDeleting] = useState(false);
 
   const roles = [
-    "Full Stack Developer",
     "Computer Science Student",
-    "React & Node.js Developer",
-    "Software Engineering Enthusiast",
+    "Software Engineer",
+    "Full Stack Developer",
+    "Mobile Developer",
   ];
 
   useEffect(() => {

@@ -83,7 +83,7 @@ const Navbar = ({ activeSection }) => {
                 </h2>
 
                 <p className="text-xs font-semibold text-gradient dark:text-cyan-800">
-                  Full Stack Developer
+                  Software Engineer
                 </p>
               </div>
             </button>

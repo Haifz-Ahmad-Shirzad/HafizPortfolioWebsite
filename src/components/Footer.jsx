@@ -63,7 +63,7 @@ const Footer = () => {
                   Hafiz Ahmad Shirzad
                 </h3>
                 <p className="text-xs font-medium text-[#00ff88]">
-                  Full Stack Developer
+                  Software Engineer
                 </p>
               </div>
             </a>
