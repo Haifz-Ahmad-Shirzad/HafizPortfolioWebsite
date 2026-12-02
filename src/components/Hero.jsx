@@ -19,7 +19,6 @@ const Hero = () => {
   const roles = [
     "Computer Science Student",
     "Software Engineer",
-    "Full Stack Developer",
     "Mobile Developer",
   ];
 
@@ -92,7 +91,7 @@ const Hero = () => {
           <span className="w-2 h-2 rounded-full bg-[#00ff88] animate-pulse"></span>
 
           <span className="text-sm text-gray-300">
-            Open to Internships & Full Stack Opportunities
+            Open to Internships & Software Engineering Opportunities
           </span>
 
           <Sparkles className="w-4 h-4 text-[#00ff88]" />
@@ -134,11 +133,10 @@ const Hero = () => {
           data-aos-delay="400"
           className="max-w-3xl mx-auto mb-6 text-lg leading-relaxed text-gray-400"
         >
-          I'm a Computer Science student at Kandahar University and a Full Stack
-          Developer passionate about building modern, scalable, and
-          user-friendly web applications. I specialize in React, Node.js,
-          Express, PostgreSQL, and modern JavaScript while continuously
-          improving my software engineering and system design skills.
+          I'm a Computer Science student at Kandahar University focused on software
+          engineering and building reliable, user-friendly applications. I work
+          with React, Node.js, Express, PostgreSQL, and modern JavaScript while
+          continuously improving my engineering and system design skills.
         </p>
 
         {/* Location */}
