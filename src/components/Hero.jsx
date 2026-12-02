@@ -19,6 +19,7 @@ const Hero = () => {
   const roles = [
     "Computer Science Student",
     "Software Engineer",
+    "Fullstack Developer",
     "Mobile Developer",
   ];
 
