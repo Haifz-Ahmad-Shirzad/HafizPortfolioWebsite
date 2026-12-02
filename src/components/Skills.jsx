@@ -1,3 +1,6 @@
+
+// src/components/Skills.jsx
+
 import { useState } from "react";
 
 import {
@@ -131,7 +134,11 @@ const Skills = () => {
   const active = skillCategories[activeCategory];
 
   return (
-    <section id="skills" className="relative overflow-hidden px-4 py-24">
+    <section
+      id="skills"
+      aria-labelledby="skills-heading"
+      className="relative overflow-hidden px-4 py-24"
+    >
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
         <div data-aos="fade-up" className="mb-14 text-center">
@@ -139,13 +146,19 @@ const Skills = () => {
             My Expertise
           </span>
 
-          <h2 className="mt-3 mb-4 font-display text-2xl font-bold md:text-4xl">
+          <h2
+            id="skills-heading"
+            className="mt-3 mb-4 font-display text-2xl font-bold md:text-4xl"
+          >
             <span className="text-white">Technologies </span>
             <span className="text-gradient">I Work With</span>
           </h2>
 
           <p className="mx-auto max-w-2xl text-base leading-relaxed text-gray-400 md:text-lg">
-            A carefully selected toolkit for building modern, scalable and
+            My software engineering toolkit includes frontend
+            development with React, backend development with Node.js
+            and Express.js, REST APIs, PostgreSQL, database design,
+            and modern development tools for building scalable,
             user-focused software solutions.
           </p>
         </div>
@@ -168,37 +181,66 @@ const Skills = () => {
                 type="button"
                 onClick={() => setActiveCategory(index)}
                 aria-pressed={isActive}
+                aria-controls="skills-grid"
                 className={`flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-medium transition-all duration-300 ${
                   isActive
                     ? "border-neon/40 bg-gradient-to-r from-neon/15 to-neon-blue/15 text-neon shadow-lg shadow-neon/10"
                     : "border-white/5 glass-card text-gray-400 hover:border-white/20 hover:text-white"
                 }`}
               >
-                <CategoryIcon className="text-base" />
+                <CategoryIcon
+                  className="text-base"
+                  aria-hidden="true"
+                  focusable="false"
+                />
+
                 {category.title}
               </button>
             );
           })}
         </div>
 
-        {/* Active Category Introduction */}
-        <div key={active.title} data-aos="fade-up" className="mb-8 text-center">
-          <h3 className="text-xl font-semibold text-white">{active.title}</h3>
+        {/* Accessible Category Status */}
+        <span className="sr-only" role="status">
+          Showing {active.skills.length} skills in {active.title}
+        </span>
 
-          <p className="mt-2 text-sm text-gray-400">{active.tagline}</p>
+        {/* Active Category Introduction */}
+        <div
+          key={active.title}
+          data-aos="fade-up"
+          className="mb-8 text-center"
+        >
+          <h3
+            id="active-skills-heading"
+            className="text-xl font-semibold text-white"
+          >
+            {active.title}
+          </h3>
+
+          <p className="mt-2 text-sm text-gray-400">
+            {active.tagline}
+          </p>
         </div>
 
         {/* Technology Grid */}
         <div
+          id="skills-grid"
           key={`skills-${activeCategory}`}
+          role="group"
+          aria-labelledby="active-skills-heading"
           className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"
         >
           {active.skills.map((skill, index) => {
             const Icon = skill.icon;
 
+            const skillHeadingId =
+              `skill-${activeCategory}-${index}`;
+
             return (
               <article
                 key={skill.name}
+                aria-labelledby={skillHeadingId}
                 data-aos="zoom-in"
                 data-aos-delay={index * 60}
                 className="group relative flex min-h-40 flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl border border-white/5 glass-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-neon/30"
@@ -214,6 +256,7 @@ const Skills = () => {
 
                 {/* Technology Icon */}
                 <div
+                  aria-hidden="true"
                   className="relative flex h-14 w-14 items-center justify-center rounded-2xl text-3xl transition-transform duration-300 group-hover:scale-110"
                   style={{
                     backgroundColor: `${skill.color}15`,
@@ -221,11 +264,17 @@ const Skills = () => {
                     boxShadow: `0 0 0 1px ${skill.color}30`,
                   }}
                 >
-                  <Icon aria-hidden="true" />
+                  <Icon
+                    aria-hidden="true"
+                    focusable="false"
+                  />
                 </div>
 
                 {/* Technology Name */}
-                <h4 className="relative text-center text-sm font-medium text-gray-300 transition-colors duration-300 group-hover:text-white">
+                <h4
+                  id={skillHeadingId}
+                  className="relative text-center text-sm font-medium text-gray-300 transition-colors duration-300 group-hover:text-white"
+                >
                   {skill.name}
                 </h4>
 
@@ -233,7 +282,9 @@ const Skills = () => {
                 <div
                   aria-hidden="true"
                   className="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 rounded-full transition-all duration-300 group-hover:w-1/2"
-                  style={{ backgroundColor: skill.color }}
+                  style={{
+                    backgroundColor: skill.color,
+                  }}
                 />
               </article>
             );
@@ -242,6 +293,8 @@ const Skills = () => {
 
         {/* Additional Technologies */}
         <div
+          role="group"
+          aria-labelledby="additional-skills-heading"
           data-aos="fade-up"
           data-aos-delay="200"
           className="mt-16 overflow-hidden rounded-3xl glass-card p-7 md:p-10"
@@ -251,7 +304,10 @@ const Skills = () => {
               Beyond The Stack
             </span>
 
-            <h3 className="mt-3 text-xl font-semibold text-white">
+            <h3
+              id="additional-skills-heading"
+              className="mt-3 text-xl font-semibold text-white"
+            >
               Additional Skills & Concepts
             </h3>
 
@@ -263,9 +319,15 @@ const Skills = () => {
           {/* Technology Marquee */}
           <div className="group/marquee relative overflow-hidden">
             {/* Edge Fades */}
-            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#0a0a0a] to-transparent md:w-20" />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#0a0a0a] to-transparent md:w-20"
+            />
 
-            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#0a0a0a] to-transparent md:w-20" />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#0a0a0a] to-transparent md:w-20"
+            />
 
             {/* Moving Content */}
             <div className="flex w-max animate-marquee motion-reduce:animate-none group-hover/marquee:[animation-play-state:paused]">

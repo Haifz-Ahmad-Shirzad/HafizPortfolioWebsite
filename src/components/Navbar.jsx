@@ -1,5 +1,5 @@
+
 // src/components/Navbar.jsx
-import { useTheme } from "../context/ThemeContext";
 import { useState, useEffect } from "react";
 import {
   Menu,
@@ -24,7 +24,6 @@ const navLinks = [
 ];
 
 const Navbar = ({ activeSection }) => {
-  const { theme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
@@ -33,19 +32,56 @@ const Navbar = ({ activeSection }) => {
       setIsScrolled(window.scrollY > 50);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
-  const scrollTo = (id) => {
+  useEffect(() => {
+    if (!isMobileOpen) return;
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setIsMobileOpen(false);
+        document.getElementById("mobile-menu-toggle")?.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [isMobileOpen]);
+
+  const scrollTo = (event, id) => {
+    // Preserve standard browser link behavior.
+    if (
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
     const element = document.getElementById(id);
 
     if (element) {
+      event.preventDefault();
+
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
       element.scrollIntoView({
-        behavior: "smooth",
+        behavior: prefersReducedMotion ? "instant" : "smooth",
       });
 
       setIsMobileOpen(false);
@@ -55,6 +91,7 @@ const Navbar = ({ activeSection }) => {
   return (
     <>
       <nav
+        aria-label="Main navigation"
         className={`
         fixed top-0 left-0 right-0 z-50
         transition-all duration-500
@@ -69,11 +106,16 @@ const Navbar = ({ activeSection }) => {
           <div className="flex items-center justify-between h-20 min-w-0">
             {/* Logo */}
 
-            <button
-              onClick={() => scrollTo("home")}
+            <a
+              href="#home"
+              onClick={(event) => scrollTo(event, "home")}
+              aria-label="Hafiz Ahmad Shirzad - Home"
               className="flex items-center min-w-0 gap-2 group"
             >
-              <div className="flex items-center justify-center font-bold transition-all shadow-lg w-11 h-11 rounded-xl bg-linear-to-br from-neon to-neon-blue text-dark-900 shadow-neon/20 group-hover:scale-105">
+              <div
+                aria-hidden="true"
+                className="flex items-center justify-center font-bold transition-all shadow-lg w-11 h-11 rounded-xl bg-linear-to-br from-neon to-neon-blue text-dark-900 shadow-neon/20 group-hover:scale-105"
+              >
                 HAS
               </div>
 
@@ -86,15 +128,21 @@ const Navbar = ({ activeSection }) => {
                   Software Engineer
                 </p>
               </div>
-            </button>
+            </a>
 
             {/* Desktop Navigation */}
 
             <div className="items-center hidden gap-1 xl:flex">
               {navLinks.map((link) => (
-                <button
+                <a
                   key={link.id}
-                  onClick={() => scrollTo(link.id)}
+                  href={`#${link.id}`}
+                  onClick={(event) => scrollTo(event, link.id)}
+                  aria-current={
+                    activeSection === link.id
+                      ? "location"
+                      : undefined
+                  }
                   className={`
                   relative px-4 py-2 rounded-full
                   text-sm font-medium
@@ -110,9 +158,12 @@ const Navbar = ({ activeSection }) => {
                   {link.label}
 
                   {activeSection === link.id && (
-                    <span className="absolute bottom-0 w-1 h-1 -translate-x-1/2 rounded-full left-1/2 bg-neon" />
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-0 w-1 h-1 -translate-x-1/2 rounded-full left-1/2 bg-neon"
+                    />
                   )}
-                </button>
+                </a>
               ))}
             </div>
 
@@ -121,8 +172,9 @@ const Navbar = ({ activeSection }) => {
             <div className="items-center hidden gap-3 lg:flex xl:flex">
               <ThemeToggle />
 
-              <button
-                onClick={() => scrollTo("contact")}
+              <a
+                href="#contact"
+                onClick={(event) => scrollTo(event, "contact")}
                 className="
                 flex items-center gap-2
                 px-5 py-2.5
@@ -137,9 +189,13 @@ const Navbar = ({ activeSection }) => {
                 transition-all
                 "
               >
-                <Mail className="w-4 h-4" />
+                <Mail
+                  className="w-4 h-4"
+                  aria-hidden="true"
+                  focusable="false"
+                />
                 Hire Me
-              </button>
+              </a>
             </div>
 
             {/* Mobile Actions */}
@@ -148,13 +204,32 @@ const Navbar = ({ activeSection }) => {
               <ThemeToggle />
 
               <button
-                onClick={() => setIsMobileOpen(!isMobileOpen)}
+                id="mobile-menu-toggle"
+                type="button"
+                aria-label={
+                  isMobileOpen
+                    ? "Close navigation menu"
+                    : "Open navigation menu"
+                }
+                aria-expanded={isMobileOpen}
+                aria-controls="mobile-navigation"
+                onClick={() =>
+                  setIsMobileOpen((previous) => !previous)
+                }
                 className="p-2 text-gray-500 rounded-lg dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-black/4 dark:hover:bg-white/5"
               >
                 {isMobileOpen ? (
-                  <X className="w-6 h-6" />
+                  <X
+                    className="w-6 h-6"
+                    aria-hidden="true"
+                    focusable="false"
+                  />
                 ) : (
-                  <Menu className="w-6 h-6" />
+                  <Menu
+                    className="w-6 h-6"
+                    aria-hidden="true"
+                    focusable="false"
+                  />
                 )}
               </button>
             </div>
@@ -165,6 +240,9 @@ const Navbar = ({ activeSection }) => {
       {/* Mobile Menu */}
 
       <div
+        id="mobile-navigation"
+        aria-hidden={!isMobileOpen}
+        inert={!isMobileOpen}
         className={`
         fixed inset-0 z-40 lg:hidden
         transition-all duration-300
@@ -177,11 +255,14 @@ const Navbar = ({ activeSection }) => {
         `}
       >
         <div
+          aria-hidden="true"
           className="absolute inset-0 bg-black/60 backdrop-blur-sm"
           onClick={() => setIsMobileOpen(false)}
         />
 
         <div
+          role="navigation"
+          aria-label="Mobile navigation"
           className={`
     absolute right-0 top-0
     h-full w-[85vw] max-w-sm
@@ -203,9 +284,15 @@ const Navbar = ({ activeSection }) => {
               const Icon = link.icon;
 
               return (
-                <button
+                <a
                   key={link.id}
-                  onClick={() => scrollTo(link.id)}
+                  href={`#${link.id}`}
+                  onClick={(event) => scrollTo(event, link.id)}
+                  aria-current={
+                    activeSection === link.id
+                      ? "location"
+                      : undefined
+                  }
                   className={`
                     flex items-center gap-3
                     px-4 py-3
@@ -220,16 +307,21 @@ const Navbar = ({ activeSection }) => {
 
                     `}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon
+                    className="w-4 h-4"
+                    aria-hidden="true"
+                    focusable="false"
+                  />
 
                   {link.label}
-                </button>
+                </a>
               );
             })}
 
             <a
               href="/Hafiz_Ahmad_Shirzad_CV.pdf"
               download
+              aria-label="Download Hafiz Ahmad Shirzad's CV (PDF)"
               className="
               flex items-center justify-center gap-2
               mt-4 px-4 py-3  w-[80%]
@@ -243,12 +335,17 @@ const Navbar = ({ activeSection }) => {
               hover:text-neon
               "
             >
-              <FileDown className="w-4 h-4" />
+              <FileDown
+                className="w-4 h-4"
+                aria-hidden="true"
+                focusable="false"
+              />
               Download CV
             </a>
 
-            <button
-              onClick={() => scrollTo("contact")}
+            <a
+              href="#contact"
+              onClick={(event) => scrollTo(event, "contact")}
               className="
               flex items-center justify-center gap-2
               mt-2 px-5 py-3
@@ -261,9 +358,13 @@ const Navbar = ({ activeSection }) => {
               font-semibold
               "
             >
-              <Mail className="w-4 h-4" />
+              <Mail
+                className="w-4 h-4"
+                aria-hidden="true"
+                focusable="false"
+              />
               Let's Connect
-            </button>
+            </a>
           </div>
         </div>
       </div>

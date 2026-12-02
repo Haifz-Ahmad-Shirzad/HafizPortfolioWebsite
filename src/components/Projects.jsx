@@ -1,6 +1,14 @@
+
 // src/components/Projects.jsx
+
 import { useState } from "react";
-import { ExternalLink, Github, Star, GitFork, Eye } from "lucide-react";
+import {
+  ExternalLink,
+  Github,
+  Star,
+  GitFork,
+  Eye,
+} from "lucide-react";
 
 const projects = [
   {
@@ -30,20 +38,29 @@ const projects = [
   {
     title: "Virtual Reality Landing Page",
     description:
-      "A modern and immersive landing page for a virtual reality platform.",
+      "A modern and immersive responsive landing page for a virtual reality platform, developed using React, Vite, Tailwind CSS, and JavaScript.",
     tags: ["React", "Vite", "Tailwind CSS", "JavaScript"],
     github: "https://github.com/Haifz-Ahmad-Shirzad",
     live: "https://virtual-r-hafiz.vercel.app/",
     featured: true,
     icon: "🥽",
   },
+
   {
     title: "Atlantic Oil & Lubricants Website",
     description:
       "A responsive business website developed for Atlantic Oil & Lubricants to showcase company information, products, and services with a modern user interface.",
-    tags: ["HTML", "CSS", "JavaScript", "Responsive Design", "GitHub Pages"],
-    github: "https://github.com/Haifz-Ahmad-Shirzad/atlantic-oil-website",
-    live: "https://haifz-ahmad-shirzad.github.io/atlantic-oil-website/",
+    tags: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Responsive Design",
+      "GitHub Pages",
+    ],
+    github:
+      "https://github.com/Haifz-Ahmad-Shirzad/atlantic-oil-website",
+    live:
+      "https://haifz-ahmad-shirzad.github.io/atlantic-oil-website/",
     stats: {
       stars: 0,
       forks: 0,
@@ -53,17 +70,20 @@ const projects = [
     borderColor: "border-blue-500/20",
     icon: "🏭",
   },
+
   {
     title: "Portfolio Website",
-    description: "A Modern professional portfolio website",
+    description:
+      "The professional software engineering portfolio of Hafiz Ahmad Shirzad, showcasing software projects, technical skills, academic background, and professional experience through a modern responsive website.",
     tags: [
       "React",
-      "Tailwindcss",
-      "EmailJs",
+      "Tailwind CSS",
+      "EmailJS",
       "Responsive Design",
       "Reusable Components",
     ],
-    github: "https://github.com/Haifz-Ahmad-Shirzad",
+    github:
+      "https://github.com/Haifz-Ahmad-Shirzad/HafizPortfolioWebsite",
     live: "https://hafiz-portfolio-website.vercel.app/",
     stats: {
       stars: 0,
@@ -78,10 +98,11 @@ const projects = [
   {
     title: "Premium Oils & Lubricants for Afghanistan",
     description:
-      "A modern  website built to show products , Categories and Contact info",
+      "A modern business website showcasing premium oil and lubricant products, product categories, and company contact information for customers in Afghanistan.",
     tags: ["React", "Vite", "Tailwind CSS", "JavaScript"],
-    github: "https://github.com/Haifz-Ahmad-Shirzad/HafizPortfolioWebsite",
-    live: "https://atlantic-oil-lubricants-ltd-staging.b12sites.com/",
+    github: null,
+    live:
+      "https://atlantic-oil-lubricants-ltd-staging.b12sites.com/",
     stats: {
       stars: 0,
       forks: 0,
@@ -91,6 +112,7 @@ const projects = [
     borderColor: "border-teal-500/20",
     icon: "🛢",
   },
+
   {
     title: "Zirak AI — AI Assistant",
     description:
@@ -114,9 +136,12 @@ const projects = [
     borderColor: "border-violet-500/20",
     icon: "🤖",
   },
+
   {
-    title: "Hewad Wadan Construction Company Web & Mobile Applicatoin",
-    description: "final Year Project",
+    title:
+      "Hewad Wadan Construction Company Web & Mobile Application",
+    description:
+      "A final-year Computer Science project focused on developing web and mobile applications for a construction company, supporting digital business operations and construction project management.",
     tags: [
       "Requirement Engineering",
       "MongoDB",
@@ -129,7 +154,7 @@ const projects = [
       "React Native / Flutter",
     ],
     github: null,
-    live: "null",
+    live: null,
     stats: {
       stars: 0,
       forks: 0,
@@ -141,33 +166,52 @@ const projects = [
   },
 ];
 
+const githubProfile =
+  "https://github.com/Haifz-Ahmad-Shirzad";
+
 const Projects = () => {
   const [filter, setFilter] = useState("all");
   const [hoveredIndex, setHoveredIndex] = useState(null);
+  const [focusedIndex, setFocusedIndex] = useState(null);
 
   const filteredProjects =
-    filter === "featured" ? projects.filter((p) => p.featured) : projects;
+    filter === "featured"
+      ? projects.filter((project) => project.featured)
+      : projects;
 
   return (
-    <section id="projects" className="relative px-4 py-24">
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="relative px-4 py-24"
+    >
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
         <div data-aos="fade-up" className="mb-16 text-center">
           <span className="font-medium tracking-widest uppercase text-neon-sm">
             Projects
           </span>
-          <h2 className="mt-3 mb-4 text-4xl font-bold md:text-5xl font-display">
+
+          <h2
+            id="projects-heading"
+            className="mt-3 mb-4 text-4xl font-bold md:text-5xl font-display"
+          >
             <span className="text-white">Featured </span>
             <span className="text-gradient">Work</span>
           </h2>
+
           <p className="max-w-2xl mx-auto text-lg text-gray-400">
-            A selection of projects that showcase my skills and passion for
-            building great products.
+            A selection of software engineering projects by
+            Hafiz Ahmad Shirzad, showcasing full-stack web
+            development, responsive applications, artificial
+            intelligence, and modern software technologies.
           </p>
         </div>
 
         {/* Filter */}
         <div
+          role="group"
+          aria-label="Filter projects"
           data-aos="fade-up"
           data-aos-delay="100"
           className="flex justify-center gap-3 mb-12"
@@ -175,7 +219,14 @@ const Projects = () => {
           {["all", "featured"].map((f) => (
             <button
               key={f}
-              onClick={() => setFilter(f)}
+              type="button"
+              aria-pressed={filter === f}
+              aria-controls="projects-grid"
+              onClick={() => {
+                setFilter(f);
+                setHoveredIndex(null);
+                setFocusedIndex(null);
+              }}
               className={`px-6 py-2.5 rounded-full text-sm font-medium capitalize transition-all duration-300 ${
                 filter === f
                   ? "bg-linear-to-r from-neon to-neon-blue text-dark-900 shadow-lg shadow-neon/20"
@@ -187,121 +238,218 @@ const Projects = () => {
           ))}
         </div>
 
+        {/* Accessible project count */}
+        <span className="sr-only" role="status">
+          Showing {filteredProjects.length} projects
+        </span>
+
         {/* Projects Grid - Bento Style */}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filteredProjects.map((project, i) => (
-            <div
-              key={i}
-              data-aos="fade-up"
-              data-aos-delay={i * 100}
-              className={`group relative rounded-3xl overflow-hidden transition-all duration-500 cursor-pointer ${
-                project.featured && i === 0 ? "lg:col-span-2 lg:row-span-2" : ""
-              }`}
-              onMouseEnter={() => setHoveredIndex(i)}
-              onMouseLeave={() => setHoveredIndex(null)}
-            >
-              {/* Background */}
-              <div
-                className={`absolute inset-0 bg-linear-to-br ${project.color}`}
-              />
-              <div
-                className={`absolute inset-0 border ${project.borderColor} rounded-3xl`}
-              />
+        <div
+          id="projects-grid"
+          className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+        >
+          {filteredProjects.map((project, i) => {
+            const headingId = `project-heading-${projects.indexOf(project)}`;
 
-              {/* Content */}
-              <div className="relative flex flex-col h-full p-6 min-h-70">
-                {/* Project Icon/Preview */}
-                <div className="flex items-center justify-center mb-4 text-2xl w-14 h-14 rounded-2xl glass-card">
-                  {project.icon}
-                </div>
+            const hasLive =
+              typeof project.live === "string" &&
+              /^https?:\/\//i.test(project.live);
 
-                <div className="flex-1">
-                  <h3 className="mb-2 text-xl font-bold text-white transition-colors font-display group-hover:text-neon">
-                    {project.title}
-                  </h3>
-                  <p className="mb-4 text-sm leading-relaxed text-gray-400">
-                    {project.description}
-                  </p>
+            const hasGithub =
+              typeof project.github === "string" &&
+              /^https?:\/\//i.test(project.github);
 
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-3 py-1 text-xs text-gray-300 rounded-full glass-card"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+            const showOverlay =
+              hasLive &&
+              (hoveredIndex === i || focusedIndex === i);
 
-                {/* Footer */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4 text-sm text-gray-500">
-                    <span className="flex items-center gap-1">
-                      <Star className="w-4 h-4" /> {project.stats?.stars ?? 0}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <GitFork className="w-4 h-4" />{" "}
-                      {project.stats?.forks ?? 0}
-                    </span>
-                  </div>
-                  <div className="flex gap-2">
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center text-gray-400 rounded-lg w-9 h-9 glass-card hover:text-neon"
-                    >
-                      <Github className="w-4 h-4" />
-                    </a>
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center text-gray-400 rounded-lg w-9 h-9 glass-card hover:text-neon"
-                    >
-                      <Github className="w-4 h-4" />
-                    </a>
-                  </div>
-                </div>
-
-                {/* Hover Overlay */}
+            return (
+              <article
+                key={project.title}
+                aria-labelledby={headingId}
+                data-aos="fade-up"
+                data-aos-delay={i * 100}
+                className={`group relative rounded-3xl overflow-hidden transition-all duration-500 cursor-pointer ${
+                  project.featured && i === 0
+                    ? "lg:col-span-2 lg:row-span-2"
+                    : ""
+                }`}
+                onMouseEnter={() => setHoveredIndex(i)}
+                onMouseLeave={() => setHoveredIndex(null)}
+              >
+                {/* Background */}
                 <div
-                  className={`absolute inset-0 rounded-3xl transition-opacity duration-300 ${
-                    hoveredIndex === i ? "opacity-100" : "opacity-0"
-                  }`}
-                >
-                  <div className="absolute inset-0 bg-linear-to-t from-dark-900 via-dark-900/50 to-transparent rounded-3xl" />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-6 py-3 transition-all bg-white rounded-full text-dark-900font-semibold hover:shadow-xl"
-                    >
-                      <Eye className="w-4 h-4" />
-                      View Project
-                    </a>
+                  aria-hidden="true"
+                  className={`absolute inset-0 bg-linear-to-br ${project.color ?? ""}`}
+                />
+
+                <div
+                  aria-hidden="true"
+                  className={`absolute inset-0 border ${project.borderColor ?? ""} rounded-3xl`}
+                />
+
+                {/* Content */}
+                <div className="relative flex flex-col h-full p-6 min-h-70">
+                  {/* Project Icon/Preview */}
+                  <div
+                    aria-hidden="true"
+                    className="flex items-center justify-center mb-4 text-2xl w-14 h-14 rounded-2xl glass-card"
+                  >
+                    {project.icon}
                   </div>
+
+                  <div className="flex-1">
+                    <h3
+                      id={headingId}
+                      className="mb-2 text-xl font-bold text-white transition-colors font-display group-hover:text-neon"
+                    >
+                      {project.title}
+                    </h3>
+
+                    <p className="mb-4 text-sm leading-relaxed text-gray-400">
+                      {project.description}
+                    </p>
+
+                    {/* Tags */}
+                    <div
+                      role="group"
+                      aria-label={`Technologies used in ${project.title}`}
+                      className="flex flex-wrap gap-2 mb-4"
+                    >
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-3 py-1 text-xs text-gray-300 rounded-full glass-card"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Footer */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-4 text-sm text-gray-500">
+                      <span className="flex items-center gap-1">
+                        <Star
+                          className="w-4 h-4"
+                          aria-hidden="true"
+                          focusable="false"
+                        />
+
+                        <span className="sr-only">
+                          Stars:
+                        </span>
+
+                        {project.stats?.stars ?? 0}
+                      </span>
+
+                      <span className="flex items-center gap-1">
+                        <GitFork
+                          className="w-4 h-4"
+                          aria-hidden="true"
+                          focusable="false"
+                        />
+
+                        <span className="sr-only">
+                          Forks:
+                        </span>
+
+                        {project.stats?.forks ?? 0}
+                      </span>
+                    </div>
+
+                    <div className="flex gap-2">
+                      {/* GitHub Link */}
+                      {hasGithub && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={
+                            project.github === githubProfile
+                              ? "Hafiz Ahmad Shirzad on GitHub"
+                              : `View ${project.title} source code on GitHub`
+                          }
+                          className="flex items-center justify-center text-gray-400 rounded-lg w-9 h-9 glass-card hover:text-neon"
+                        >
+                          <Github
+                            className="w-4 h-4"
+                            aria-hidden="true"
+                            focusable="false"
+                          />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Hover Overlay */}
+                  {hasLive && (
+                    <div
+                      className={`absolute inset-0 rounded-3xl transition-opacity duration-300 ${
+                        showOverlay
+                          ? "opacity-100"
+                          : "opacity-0"
+                      } pointer-events-none`}
+                    >
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-linear-to-t from-dark-900 via-dark-900/50 to-transparent rounded-3xl"
+                      />
+
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View ${project.title} live website`}
+                          onFocus={() => setFocusedIndex(i)}
+                          onBlur={() => setFocusedIndex(null)}
+                          className={`flex items-center gap-2 px-6 py-3 transition-all bg-white rounded-full text-dark-900font-semibold hover:shadow-xl ${
+                            showOverlay
+                              ? "pointer-events-auto"
+                              : "pointer-events-none"
+                          }`}
+                        >
+                          <Eye
+                            className="w-4 h-4"
+                            aria-hidden="true"
+                            focusable="false"
+                          />
+
+                          View Project
+                        </a>
+                      </div>
+                    </div>
+                  )}
                 </div>
-              </div>
-            </div>
-          ))}
+              </article>
+            );
+          })}
         </div>
 
         {/* View All Button */}
         <div data-aos="fade-up" className="mt-12 text-center">
           <a
-            href="https://github.com/Haifz-Ahmad-Shirzad"
+            href={githubProfile}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="View all projects on Hafiz Ahmad Shirzad's GitHub profile"
             className="px-8 py-3.5 rounded-full glass-card text-white font-semibold inline-flex items-center gap-2"
           >
-            <Github className="w-5 h-5" />
+            <Github
+              className="w-5 h-5"
+              aria-hidden="true"
+              focusable="false"
+            />
+
             View All on GitHub
-            <ExternalLink className="w-4 h-4" />
+
+            <ExternalLink
+              className="w-4 h-4"
+              aria-hidden="true"
+              focusable="false"
+            />
           </a>
         </div>
       </div>
