@@ -22,7 +22,7 @@ const highlights = [
   },
   {
     icon: Rocket,
-    title: "Full Stack",
+    title: "Web Applications",
     desc: "Developing complete web applications using javaScript EcoSystem with  MongoDB / PostgreSql.",
   },
   {
@@ -49,9 +49,9 @@ const About = () => {
             <span className="text-gradient"> Building & Growing</span>
           </h2>
           <p className="max-w-2xl mx-auto text-lg text-gray-400">
-            Computer Science student and Full Stack Developer passionate about
-            building modern, responsive, and scalable web applications while
-            continuously improving software engineering skills.
+            Computer Science student focused on software engineering, building modern,
+            responsive, and scalable applications while continuously improving
+            technical and problem-solving skills.
           </p>
         </div>
 
@@ -125,7 +125,7 @@ const About = () => {
             </h3>
             <p className="mb-6 leading-relaxed text-gray-400">
               I am a Computer Science student at Kandahar University with a
-              strong passion for software engineering and full-stack web
+              strong passion for software engineering and web application
               development. I enjoy transforming ideas into real-world
               applications using modern technologies while continuously learning
               and improving my skills.
