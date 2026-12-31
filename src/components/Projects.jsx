@@ -12,6 +12,40 @@ import {
 
 const projects = [
   {
+    title: "Atlantic Oil & Lubricants Management System",
+    description:
+      "Warehouse staff record stock receipts, sales teams process orders and returns, and accountants track balances and export reports to PDF or Excel.",
+    tags: ["Laravel", "PHP", "PostgreSQL", "Blade", "Eloquent ORM"],
+    github: "https://github.com/Haifz-Ahmad-Shirzad/Sarafi-Management-System",
+    live: null,
+    stats: {
+      stars: 2,
+      forks: 0,
+    },
+    featured: true,
+    color: "from-blue-500/20 to-indigo-500/20",
+    borderColor: "border-blue-500/20",
+    icon: "📦",
+  },
+
+  {
+    title: "Afghanistan Weather Analytics",
+    description:
+      "An academic project that uses synthetic weather data to compare Afghan provinces and seasons. An ETL pipeline prepares the observations for a SQL Server data warehouse and a React dashboard.",
+    tags: ["Python", "SQL Server", "T-SQL", "FastAPI", "React", "ETL"],
+    github: "https://github.com/Haifz-Ahmad-Shirzad/afghanistan-weather-analytics",
+    live: "https://afghanistan-weather-analytics-front.vercel.app/#warehouse",
+    stats: {
+      stars: 0,
+      forks: 0,
+    },
+    featured: true,
+    color: "from-emerald-500/20 to-cyan-500/20",
+    borderColor: "border-emerald-500/20",
+    icon: "🌦️",
+  },
+
+  {
     title: "Pharmaceutical Wholesale Management System",
     description:
       "A full-stack enterprise management system for pharmaceutical wholesalers. Includes authentication, role-based access control, product management, suppliers, purchases, inventory tracking, and REST APIs.",
@@ -40,7 +74,7 @@ const projects = [
     description:
       "A modern and immersive responsive landing page for a virtual reality platform, developed using React, Vite, Tailwind CSS, and JavaScript.",
     tags: ["React", "Vite", "Tailwind CSS", "JavaScript"],
-    github: "https://github.com/Haifz-Ahmad-Shirzad",
+    github: "https://github.com/Haifz-Ahmad-Shirzad/VirtualRHafiz",
     live: "https://virtual-r-hafiz.vercel.app/",
     featured: true,
     icon: "🥽",
@@ -74,14 +108,8 @@ const projects = [
   {
     title: "Portfolio Website",
     description:
-      "The professional software engineering portfolio of Hafiz Ahmad Shirzad, showcasing software projects, technical skills, academic background, and professional experience through a modern responsive website.",
-    tags: [
-      "React",
-      "Tailwind CSS",
-      "EmailJS",
-      "Responsive Design",
-      "Reusable Components",
-    ],
+      "My personal portfolio brings together projects, work experience, and education. Visitors can filter featured work, switch themes, and contact me through EmailJS.",
+    tags: ["React", "Tailwind CSS", "Vite", "EmailJS", "Vercel"],
     github:
       "https://github.com/Haifz-Ahmad-Shirzad/HafizPortfolioWebsite",
     live: "https://hafiz-portfolio-website.vercel.app/",
@@ -114,18 +142,11 @@ const projects = [
   },
 
   {
-    title: "Zirak AI — AI Assistant",
+    title: "Zirak AI",
     description:
-      "An AI-powered conversational assistant designed to help users with learning, programming, research, debugging, and software project planning through a modern responsive interface.",
-    tags: [
-      "AI",
-      "React",
-      "JavaScript",
-      "Tailwind CSS",
-      "AI API",
-      "Responsive Design",
-    ],
-    github: null,
+      "A chat application with searchable conversation history and a choice of AI providers. The React interface sends messages through an Express API to services including OpenAI and Gemini.",
+    tags: ["React", "Tailwind CSS", "Node.js", "Express.js", "OpenAI", "Gemini"],
+    github: "https://github.com/Haifz-Ahmad-Shirzad/zirak-ai",
     live: "https://zirak-ai.b12sites.com/",
     stats: {
       stars: 0,
