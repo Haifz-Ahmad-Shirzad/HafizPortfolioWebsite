@@ -17,7 +17,7 @@ const projects = [
       "Warehouse staff record stock receipts, sales teams process orders and returns, and accountants track balances and export reports to PDF or Excel.",
     tags: ["Laravel", "PHP", "PostgreSQL", "Blade", "Eloquent ORM"],
     github: "https://github.com/Haifz-Ahmad-Shirzad/Sarafi-Management-System",
-    live: null,
+    live: "https://atlantic-oil-lubricants.up.railway.app/",
     stats: {
       stars: 2,
       forks: 0,
